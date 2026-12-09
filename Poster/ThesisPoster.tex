@@ -77,7 +77,7 @@
 \title{Hierarchical Time Series Forecasting}
 
 \author{A Business-Focused Evaluation of Foundational\\Reconciliation Methods in Retail Demand\\[0.6em]
-	{\Large Hemanth Jadiswami Prabhakaran \;$\cdot$\; M.Sc.\ Business Intelligence and Data Analytics}\\[0.2em]
+	{\Large Hemanth Jadiswami Prabhakaran \;$\cdot$\; \ Business Intelligence and Data Analytics}\\[0.2em]
 	{\large Examiners: Prof.\ Dr.\ Joachim Schwarz \;$\cdot$\; Prof.\ Dr.-Ing.\ Armando Walter Colombo}}
 
 \titlegraphic{%
@@ -159,7 +159,7 @@
 				\item[\textbf{S6}] HistoricAverage \textbf{fallback} (2.30\,\% of series).
 				\item[\textbf{S7}] \texttt{config.py} as \textbf{single source of truth}.
 			\end{enumerate}
-			{\small\textbf{Validation:} four built-in checks pass -- coherence, Top-Down root, fallback rate, non-root redistribution.}
+			{\small\textbf{Validation:} three built-in checks pass -- coherence, Top-Down root, fallback rate -- plus the negative-forecast check.}
 		}
 
 		% ===================== RIGHT COLUMN =====================
@@ -188,7 +188,7 @@
 				\item \textbf{Top 5\,\% (29 series):} HistoricAverage 16.6\,\% vs.\ ETS / Theta 23.0\,\%;
 				Top-Down cuts ETS from 23.0 to 17.0\,\%. Both leads hold up to the top 80\,\%.
 				\item \textbf{All 30{,}240 series:} the ranking \textbf{inverts} -- Theta--Bottom-Up 36.3\,\%
-				is best, HistoricAverage 40.9\,\% is worst. The long tail (73\,\% of series, 20\,\% of volume)
+				is best, HistoricAverage 40.9\,\% falls behind. The long tail (73\,\% of series, 20\,\% of volume)
 				has shares too erratic for Top-Down.
 			\end{itemize}
 
@@ -213,14 +213,16 @@
 
 		\block{Conclusion \& Recommendations}{
 			\begin{enumerate}
-				\item \textbf{Match the method to the decision:} top-line and high-volume planning
-				$\rightarrow$ HistoricAverage or Top-Down; item replenishment and long tail
-				$\rightarrow$ Bottom-Up with ETS / Theta.
+				\item \textbf{Match the method to the decision:} high-volume item-store series (A items, ABC analysis)
+				$\rightarrow$ HistoricAverage or Top-Down; aggregate levels $\rightarrow$ Bottom-Up;
+				long tail $\rightarrow$ Bottom-Up with ETS / Theta.
 				\item \textbf{Check the MinT variant} before trusting its ``optimality''.
 				\item \textbf{Treat the naive baseline as a real competitor.}
 			\end{enumerate}
-			\textbf{Limitations:} MinT only as \texttt{wls\_struct}; one dataset; monthly level only.\\
-			\textbf{Future work:} shrinkage-based MinT; transfer to the MRO hierarchy; monitor
+			\textbf{Limitations:} MinT only as \texttt{wls\_struct}; one dataset; monthly level only;
+			single forecast origin, no exogenous drivers, point forecasts only; sMAPE is discontinuous
+			at zero (likely drives MinT's item-level error).\\
+			\textbf{Future work:} shrinkage-based MinT; rolling re-evaluation on the live period; monitor
 			fallback rate and sMAPE per segment.
 		}
 

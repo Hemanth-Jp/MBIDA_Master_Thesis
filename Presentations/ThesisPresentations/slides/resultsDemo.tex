@@ -31,7 +31,7 @@
           \item Error jumps Department $\rightarrow$ Item:\\
             ${\sim}3\times$ HistoricAverage, ${\sim}5\times$ ETS/Theta
           \item Theta best base model except Department;
-            HistoricAverage worst except Item
+            HistoricAverage worst at every level (gap narrows at Item)
         \end{itemize}
       \end{block}
     \end{column}
@@ -69,7 +69,7 @@
   \framesubtitle{The high-volume surprises}
 
   \begin{center}
-    \def\VOLHIGHLIGHT{0}\def\VOLCHARTHEIGHT{4.3cm}
+    \def\VOLHIGHLIGHT{0}\def\VOLCHARTHEIGHT{4.0cm}
     \input{images/resultsDemo/volumeChart}
   \end{center}
 
@@ -81,8 +81,8 @@
         \begin{itemize}
           \item HistoricAverage best base model up to the top 80\,\%
           \item Top 5\,\% (29 series): \textbf{16.6\,\%} vs.\ ETS / Theta 23.0\,\%
-          \item Likely: seasonal fit on 4 years of data picks up noise
-            \cite{MakridakisHibon:2000}
+          \item Simple often beats complex \cite{MakridakisHibon:2000};
+            plausibly, seasonal fit on 4 years picks up noise
         \end{itemize}
       \end{block}
     \end{column}
@@ -148,7 +148,7 @@
 {
   [2:00] But this advantage does not just shrink - it reverses. Once the
   long tail is included, Bottom-Up with Theta is best, and Top-Down and the
-  baseline are worst. So, the answers: SQ1, the reconcilers differ clearly
+  baseline fall behind. So, the answers: SQ1, the reconcilers differ clearly
   by level; SQ2, the base model decides whether reconciliation has any work
   to do; SQ3, the ranking inverts with the segment. Main answer: there is
   no single best combination - it depends on which part of the business

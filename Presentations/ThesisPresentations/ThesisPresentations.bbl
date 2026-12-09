@@ -56,6 +56,48 @@
     \field{year}{2000}
   \endentry
 
+  \entry{Athanasopoulos:2017}{article}{}{}
+    \name{author}{4}{}{%
+      {{hash=AG}{%
+         family={Athanasopoulos},
+         familyi={A\bibinitperiod},
+         given={George},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=HRJ}{%
+         family={Hyndman},
+         familyi={H\bibinitperiod},
+         given={Rob\bibnamedelima J.},
+         giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=KN}{%
+         family={Kourentzes},
+         familyi={K\bibinitperiod},
+         given={Nikolaos},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=PF}{%
+         family={Petropoulos},
+         familyi={P\bibinitperiod},
+         given={Fotios},
+         giveni={F\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{AG+1}
+    \strng{fullhash}{AGHRJKNPF1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{Ath+17}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{number}{1}
+    \field{pages}{60\bibrangedash 74}
+    \field{title}{Forecasting with Temporal Hierarchies}
+    \field{volume}{262}
+    \field{journaltitle}{European Journal of Operational Research}
+    \field{year}{2017}
+  \endentry
+
   \entry{Fayyad:1996}{article}{}{}
     \name{author}{3}{}{%
       {{hash=FU}{%

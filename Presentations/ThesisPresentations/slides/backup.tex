@@ -35,8 +35,8 @@
   \end{tabular}
 
   \vspace{0.4cm}
-  HistoricAverage: 6.58 (Total) \dots\ 40.91 (Item) -- unchanged by
-  reconciliation ($<$0.001 pp), since it is already coherent.\\[0.3ex]
+  HistoricAverage: 6.58 (Total) \dots\ 40.91 (Item) -- already coherent: Bottom-Up and
+  Top-Down leave it unchanged; MinTrace too, except at Item (40.91 $\rightarrow$ 41.76).\\[0.3ex]
   {\scriptsize sMAPE in \%, test period 2015. Thesis Tables 9.1, 9.2, 10.1--10.3.}
 }
 
@@ -77,7 +77,6 @@
     Coherence (HistoricAverage vs.\ Bottom-Up) & max diff 0.146 & $\approx 0$ \\
     Top-Down root invariance (ETS, Total)       & max diff 0.000 & $\approx 0$ \\
     Fallback rate ETS / Theta                   & 699 of 30{,}354 (2.30\,\%) & monitored \\
-    Top-Down vs.\ base HA, non-root             & max diff 292{,}505.69 & $\gg 0$ \\
     Negative forecasts after clipping           & 0 everywhere & 0 \\
     \bottomrule
   \end{tabular}
@@ -99,7 +98,7 @@
     \item \textbf{Top-Down}: $\mathbf{G}$ = one non-zero column with proportions $\mathbf{p}$ \cite{Gross:1990}
     \item \textbf{MinT}: $\mathbf{G} = (\mathbf{S}^\top \mathbf{W}^{-1}\mathbf{S})^{-1}\mathbf{S}^\top \mathbf{W}^{-1}$
     \item \texttt{wls\_struct}: $\mathbf{W} = \operatorname{diag}(\mathbf{S}\mathbf{1})$
-      -- weight = number of bottom series per node
+      -- weight = number of bottom series per node \cite{Athanasopoulos:2017}
   \end{itemize}
 
   \vspace{0.3cm}

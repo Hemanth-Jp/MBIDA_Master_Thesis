@@ -17,14 +17,14 @@
   {\footnotesize\textcolor{red}{\textbf{Key message:}} No single base model / reconciler
   wins -- performance is \textbf{segment-dependent}.}
 
-  \vspace{0.1cm}
+  \vspace{-0.15cm}
 
   \begin{block}{Recommendations for practice}
     \scriptsize
     \begin{enumerate}
-      \item \textbf{Match the method to the decision}: top-line / high-volume
-        $\rightarrow$ HistoricAverage or Top-Down; item replenishment, long tail
-        $\rightarrow$ Bottom-Up ETS/Theta
+      \item \textbf{Match the method to the decision}: high-volume item-store series
+        (A items) $\rightarrow$ HistoricAverage or Top-Down $\cdot$ aggregate levels
+        $\rightarrow$ Bottom-Up $\cdot$ long tail $\rightarrow$ Bottom-Up ETS/Theta
       \item \textbf{Check the MinT variant} before trusting its ``optimality''
       \item \textbf{Treat the naive baseline as a real competitor}
     \end{enumerate}
@@ -38,22 +38,22 @@
   \end{block}
 
   \begin{columns}[T]
-    \begin{column}{0.49\textwidth}
+    \begin{column}{0.6\textwidth}
       \begin{block}{Limitations}
         \scriptsize
         \begin{itemize}
-          \item MinT only as \texttt{wls\_struct}
-          \item One dataset (M5)
-          \item Monthly level only
+          \item MinT only as \texttt{wls\_struct}; one dataset (M5); monthly level
+          \item Single forecast origin; no exogenous drivers; point forecasts only
+          \item sMAPE discontinuous at zero (likely drives MinT's item-level error)
         \end{itemize}
       \end{block}
     \end{column}
-    \begin{column}{0.59\textwidth}
+    \begin{column}{0.38\textwidth}
       \begin{block}{Future work}
         \scriptsize
         \begin{itemize}
           \item Shrinkage-based MinT
-          \item Transfer to the MRO hierarchy
+          \item Rolling re-evaluation on the live period
           \item Monitor fallback rate \& sMAPE per segment
         \end{itemize}
       \end{block}
@@ -64,11 +64,14 @@
 \MYNOTE
 {
   [1:00] Three recommendations: choose the method by the decision it
-  serves, don't take MinT's optimality for granted without checking the
+  serves - for the few high-volume item-store series HistoricAverage or
+  Top-Down, but at the aggregate levels Bottom-Up stays the most accurate,
+  and for the long tail Bottom-Up with ETS or Theta; don't take MinT's optimality for granted without checking the
   variant, and keep the naive baseline in the comparison. The thesis
   contributes evidence across levels and segments, a business view on
   accuracy, and a reusable evaluation method. Limits: only the structural
-  MinT, one dataset, monthly data. Next steps: a shrinkage MinT, monitoring
-  the fallback rate and per-segment accuracy, and bringing this back to
-  the MRO problem it came from. Thank you.
+  MinT, one dataset, monthly data, a single forecast origin, and sMAPE's
+  jump at zero, which likely explains much of MinT's item-level error.
+  Next steps: a shrinkage MinT, re-evaluating on the live period, and
+  monitoring the fallback rate and per-segment accuracy. Thank you.
 }
