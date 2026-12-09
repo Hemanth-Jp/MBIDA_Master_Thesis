@@ -1,123 +1,56 @@
 %%%%%%%%%%%%%%%%%%%%%%%%
 %
 % $Autor: Hemanth Jadiswami Prabhakaran $
-% $Datum: 2025-06-25 13:25:39Z $
-% $Pfad: GitHub/BA25-01-Time-Series/Presentations/WalmartSalesForecastingPresentations/slides/challengesSolutions.tex $
-% $Version: 1 $
+% $Datum: 2026-11-30 $
+% $Pfad: GitHub/MBIDA_Master_Thesis/Presentations/ThesisPresentations/slides/challengesSolutions.tex $
+% $Version: 2 $
 %
-% $Project: BA25-Time-Series $
+% $Project: MBIDA Master Thesis - Hierarchical Time Series Forecasting $
 %
 %%%%%%%%%%%%%%%%%%%%%%%%
 
+\section{Challenges \& Own Solutions}
 
-\Mysection{Technical Challenges \& Solutions}
-\STANDARD{Forecasting Challenges}
+%-------------------------------------------------------------------
+\STANDARD{Challenges $\rightarrow$ Own Solutions}
 {
-	\framesubtitle{Complex Retail Sales Patterns}
-	
-	\begin{figure}[H]
-		\centering
-		\input{images/challengesSolutions/forecastingChallenges}
-	\end{figure}
-	
-	\textbf{Multiple Seasonal Patterns}
-	\begin{itemize}
-		\item \textbf{Weekly seasonality}: Day-of-week effects
-		\item \textbf{Annual seasonality}: Yearly consumption patterns
-		\item \textbf{Holiday effects}: Irregular but significant impacts \cite{McElroy:2018}
-	\end{itemize}
-	
-	\textbf{Data Complexity}
-	\begin{itemize}
-		\item \textbf{Hierarchical structure}: 45 stores × multiple departments
-		\item \textbf{External variables}: Economic indicators integration
-		\item \textbf{Non-linear relationships}: Traditional models limitations \cite{Pao:2017}
-	\end{itemize}
-}
-\MYNOTE{
-	These challenges require sophisticated modeling approaches that can handle multiple forms of seasonality and complex relationships.
-}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{}p{0.47\textwidth}@{\hspace{0.2cm}}c@{\hspace{0.2cm}}p{0.43\textwidth}@{}}
+    \toprule
+    \textbf{Challenge} & & \textbf{Own solution} \\
+    \midrule
+    \textbf{68.2\,\%} of daily item sales are zero
+      & $\rightarrow$ & aggregate daily $\rightarrow$ \textbf{monthly} \\
+    Data starts 29 Jan: a 3-day ``January'' with only \textbf{12.1\,\%} of a normal month
+      & $\rightarrow$ & \textbf{drop partial first month} (protects the seasonal index) \\
+    \textbf{25 items} have no sales before the split
+      & $\rightarrow$ & fix the item universe on \textbf{training data only} \\
+    CA / TX / WI = 3 roots $\Rightarrow$ Top-Down undefined
+      & $\rightarrow$ & add an explicit \textbf{Total root} \\
+    \midrule
+    ETS / Theta forecast negative sales (\textbf{2{,}300} / \textbf{16{,}345})
+      & $\rightarrow$ & \textbf{clip at 0} before reconciling $\Rightarrow$ fair BU vs.\ MinT \\
+    30{,}354 series, some cannot be fitted
+      & $\rightarrow$ & HistoricAverage \textbf{fallback} (2.30\,\%) \\
+    Pipeline and dashboard can drift apart
+      & $\rightarrow$ & \texttt{config.py} as \textbf{single source of truth} \\
+    \bottomrule
+  \end{tabular}
 
-\STANDARD{Implementation Challenges}
-{
-	\framesubtitle{Technical and Deployment Issues}
-	
-	\begin{figure}[H]
-		\centering
-		\input{images/challengesSolutions/implementationChallenges}
-	\end{figure}
-	\vspace{1cm}
-	\textbf{Cross-Platform Compatibility}
-	\begin{itemize}
-		\item Python version dependencies
-		\item Package compatibility issues
-		\item Operating system variations
-		\item Model serialization consistency
-	\end{itemize}
-	
-	\textbf{Performance Optimization}
-	\begin{itemize}
-		\item Memory management for large datasets
-		\item Processing speed requirements
-		\item Interactive response times
-		\item Concurrent user support
-	\end{itemize}
-}
-\MYNOTE{
-	Implementation challenges required careful consideration of deployment environments and user experience requirements.
+  \vspace{0.25cm}
+  {\scriptsize\textbf{Validation:} 4 built-in checks pass -- coherence, Top-Down root,
+  fallback rate, non-root redistribution (see backup).}
 }
 
-\STANDARD{Modeling Solutions}
+\MYNOTE
 {
-	\framesubtitle{Advanced Time Series Approaches}
-	
-	\textbf{Auto ARIMA Implementation}
-	\begin{itemize}
-		\item \textbf{Automated parameter selection}: Grid search across parameter space
-		\item \textbf{Seasonal detection}: Automatic identification of patterns
-		\item \textbf{AIC-based optimization}: Information criteria for model selection
-	\end{itemize}
-	
-	\textbf{Exponential Smoothing (Holt-Winters)}
-	\begin{itemize}
-		\item \textbf{Triple smoothing}: Level, trend, and seasonal components
-		\item \textbf{Flexible seasonality}: Additive or multiplicative options
-		\item \textbf{Fast computation}: Suitable for real-time applications
-	\end{itemize}
-	
-		\begin{figure}[H]
-		\centering
-		\input{images/challengesSolutions/modelingSolutions}
-	\end{figure}
-}
-\MYNOTE{
-	Both modeling approaches complement each other - ARIMA for flexibility and Exponential Smoothing for speed and interpretability.
-}
-
-\STANDARD{Technical Solutions}
-{
-	\framesubtitle{Web Application Development Strategy}
-	
-	
-	\textbf{Development Framework}
-	\begin{itemize}
-		\item \textbf{Streamlit}: Rapid prototyping capability
-		\item \textbf{Modular architecture}: Separate training/prediction
-		\item \textbf{Interactive UI}: User-friendly interface design
-		\item \textbf{Real-time feedback}: Progress indicators and validation
-	\end{itemize}
-	
-	\textbf{Quality Assurance}
-	\begin{itemize}
-		\item \textbf{Comprehensive testing}: Pytest validation suite
-		\item \textbf{Error handling}: Graceful failure recovery
-		\item \textbf{Data validation}: Schema and format checking
-	\end{itemize}
-		\begin{figure}[H]
-		\centering
-		\input{images/challengesSolutions/technicalSolutions}
-	\end{figure}
-}
-\MYNOTE{
-	The technical solutions focus on reliability, usability, and maintainability of the forecasting system.
+  [1:15] The upper four are data problems: daily item data is mostly zero,
+  so I aggregate to months; the first month only has three days, which
+  would corrupt the January seasonality, so it is dropped; 25 items never
+  sold in training, so they are removed; and I add a Total root so
+  Top-Down is defined. The lower three are about a fair and robust
+  comparison: negative forecasts are clipped before reconciling, otherwise
+  MinT would get an unfair advantage; a fallback model keeps 30,000 fits
+  running; and one config file keeps pipeline and dashboard in sync.
 }

@@ -1,22 +1,33 @@
 %%%%%%%%%%%%%%%%%%%%%%%%
 %
 % $Autor: Hemanth Jadiswami Prabhakaran $
-% $Datum: 2025-06-25 13:23:37Z $
-% $Pfad: GitHub/BA25-01-Time-Series/Presentations/WalmartSalesForecastingPresentations/WalmartSalesForecastingPresentations.tex $
-% $Version: 1 $
+% $Datum: 2026-11-30 $
+% $Pfad: GitHub/MBIDA_Master_Thesis/Presentations/ThesisPresentations/ThesisPresentations.tex $
+% $Version: 2 $
 %
-% $Project: BA25-Time-Series $
+% $Project: MBIDA Master Thesis - Hierarchical Time Series Forecasting $
 %
 %%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%%%%
 %
-% Walmart Sales Forecasting System Presentation
+% Thesis defense (colloquium) presentation - 15 minutes
 % Author: Hemanth Jadiswami Prabhakaran
-% Date: 2025-06-24
+% Date: 2026-12-10
 %
 % !TeX encoding = utf8
 % bibtex
+%
+% Structure (target timing, see \MYNOTE in each slide file):
+%   start               title + agenda                         0:30
+%   problemDescription  motivation, research question, data    2:45
+%   systemArchitecture  method (base models x reconcilers)     1:30
+%   challengesSolutions challenges -> own solutions            1:30
+%   application         dashboard + deployment                 1:00
+%   resultsDemo         results by level / volume / reversal   5:30
+%   conclusions         recommendations + limitations          1:00
+%   quellen, end        sources, thank you / Q&A               0:15
+%   backup              backup slides for Q&A (not counted)
 %
 %%%%%%
 
@@ -24,36 +35,41 @@
 
 %Metadaten
 \title{Hierarchical Time Series Forecasting}
-        \vspace{4.5cm}
-\subtitle{A Business - Focused Evaluation of Foundational\\Reconciliation Methods in Retail Demand}
+\subtitle{A Business-Focused Evaluation of Foundational\\Reconciliation Methods in Retail Demand}
 
-\author{Hemanth Jadiswami Prabhakaran
-}
-
-%\date{June 24, 2025}
+\author{Hemanth Jadiswami Prabhakaran}
+\institute{Master's Thesis Colloquium -- MBIDA\\[0.5ex]
+  {\footnotesize First examiner: Prof.\ Dr.\ Joachim Schwarz\\
+  Second examiner: Prof.\ Dr.-Ing.\ Armando Walter Colombo}}
+\date{December 10, 2026}
 
 % siehe header.tex Zeile 10-16 zum Aktivieren der Notes
-% Kommentare stehen in \notes{} und können im 2-screen-mode genutzt werden
+% Kommentare stehen in \MYNOTE{} und können im 2-screen-mode genutzt werden
 \include{slides/header}
 
-\addbibresource{Documents/MyLiterature.bib} %Import the bibliography file
+% Shared literature file of the thesis repository (same file as the report)
+\addbibresource{../../Documents/MyLiterature.bib}
 
 \begin{document}
-	
+
 	\include{slides/start}
-	
-%	\include{slides/problemDescription}
-%	
-%	\include{slides/systemArchitecture}
-%	
-%	\include{slides/challengesSolutions}
-%	
-%	\include{slides/resultsDemo}
-%	
-%	\include{slides/conclusions}
-%	
-%	\include{slides/end}
-%	
-%	\include{slides/quellen}
-	
+
+	\include{slides/problemDescription}
+
+	\include{slides/systemArchitecture}
+
+	\include{slides/challengesSolutions}
+
+	\include{slides/application}
+
+	\include{slides/resultsDemo}
+
+	\include{slides/conclusions}
+
+	\include{slides/quellen}
+
+	\include{slides/end}
+
+	\include{slides/backup}
+
 \end{document}

@@ -3,6 +3,15 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: ThesisPresentations.aux
 The style file: biblatex.bst
 A level-1 auxiliary file: slides/start.aux
+A level-1 auxiliary file: slides/problemDescription.aux
+A level-1 auxiliary file: slides/systemArchitecture.aux
+A level-1 auxiliary file: slides/challengesSolutions.aux
+A level-1 auxiliary file: slides/application.aux
+A level-1 auxiliary file: slides/resultsDemo.aux
+A level-1 auxiliary file: slides/conclusions.aux
+A level-1 auxiliary file: slides/quellen.aux
+A level-1 auxiliary file: slides/end.aux
+A level-1 auxiliary file: slides/backup.aux
 Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
 Reallocated global_strs (elt_size=200001) to 20 items from 10.
 Reallocated glb_str_end (elt_size=4) to 20 items from 10.
@@ -19,48 +28,48 @@ Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Database file #1: ThesisPresentations-blx.bib
-Database file #2: Documents/MyLiterature.bib
+Database file #2: ../../Documents/MyLiterature.bib
 Biblatex version: 3.20
 Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
-You've used 1 entry,
+You've used 9 entries,
             6402 wiz_defined-function locations,
-            1208 strings with 9113 characters,
-and the built_in function-call counts, 1562 in all, are:
-= -- 74
-> -- 73
-< -- 1
-+ -- 52
-- -- 30
-* -- 33
-:= -- 375
+            1285 strings with 11277 characters,
+and the built_in function-call counts, 82165 in all, are:
+= -- 6727
+> -- 1134
+< -- 338
++ -- 2167
+- -- 481
+* -- 6320
+:= -- 9500
 add.period$ -- 0
-call.type$ -- 1
-change.case$ -- 0
+call.type$ -- 9
+change.case$ -- 165
 chr.to.int$ -- 44
-cite$ -- 0
-duplicate$ -- 11
-empty$ -- 105
-format.name$ -- 0
-if$ -- 329
+cite$ -- 16
+duplicate$ -- 7768
+empty$ -- 7286
+format.name$ -- 749
+if$ -- 16665
 int.to.chr$ -- 0
-int.to.str$ -- 0
+int.to.str$ -- 21
 missing$ -- 0
-newline$ -- 20
-num.names$ -- 0
-pop$ -- 47
+newline$ -- 349
+num.names$ -- 427
+pop$ -- 3102
 preamble$ -- 1
-purify$ -- 0
+purify$ -- 220
 quote$ -- 0
-skip$ -- 79
+skip$ -- 1724
 stack$ -- 0
-substring$ -- 158
-swap$ -- 1
-text.length$ -- 20
-text.prefix$ -- 0
+substring$ -- 13435
+swap$ -- 1469
+text.length$ -- 304
+text.prefix$ -- 12
 top$ -- 1
-type$ -- 22
+type$ -- 294
 warning$ -- 0
-while$ -- 65
+while$ -- 1096
 width$ -- 0
-write$ -- 20
+write$ -- 341

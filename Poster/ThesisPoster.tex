@@ -1,3 +1,15 @@
+% =====================================================================
+% ThesisPoster.tex
+% Author:  Hemanth Jadiswami Prabhakaran
+% Date:    02.12.2026
+% Path:    MBIDA_Master_Thesis/Poster/ThesisPoster.tex
+% Project: Hierarchical Time Series Forecasting -- A Business-Focused
+%          Evaluation of Foundational Reconciliation Methods in Retail Demand
+% Format:  A0 portrait, tikzposter (university template)
+% Figures: all own -- reused from the thesis report / final presentation
+%          (tikz/hierarchyTree, tikz/levelChart, tikz/volumeChart,
+%          images/DashboardOverview); QR codes generated with qrcode.
+% =====================================================================
 \documentclass[25pt,a0paper,portrait]{tikzposter}
 
 \usepackage[utf8]{inputenc}
@@ -9,8 +21,41 @@
 \usepackage{adjustbox}
 \usepackage{booktabs}
 \usepackage{comment}
+\usepackage{amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{qrcode}
+\usetikzlibrary{arrows.meta}
 
 \setlength{\itemsep}{2pt}
+
+% ---------------------------------------------------------------------
+% Colours shared with the thesis report and the final presentation
+% ---------------------------------------------------------------------
+\definecolor{cBase}{RGB}{150,150,150}
+\definecolor{cBU}{RGB}{0,128,64}
+\definecolor{cMinT}{RGB}{120,60,160}
+\definecolor{cTD}{RGB}{220,120,0}
+\definecolor{cHA}{RGB}{0,59,95}
+\definecolor{AppRed}{HTML}{FF4B4B}
+\definecolor{ManBlue}{HTML}{1F4E79}
+\definecolor{ManBlueLight}{HTML}{DCE8F4}
+\definecolor{ManGreen}{HTML}{2E7D32}
+\definecolor{ManGrey}{HTML}{6B6B6B}
+\definecolor{ManGreyLight}{HTML}{EEEEEE}
+
+\newcommand{\DASHBOARDURL}{https://m5-hierarchical-forecast-explorer.streamlit.app/}
+\newcommand{\REPOURL}{https://github.com/Hemanth-Jp/MBIDA_Master_Thesis}
+
+% chart sizes for the poster copies of the slide charts
+% Picture budget (rubric: max 20 % of the A0 area, ~9,990 cm^2):
+%   logos 2 x ~110 cm^2, hierarchy tree ~380, level chart ~410,
+%   volume chart ~475, dashboard ~250, 2 QR codes ~70  => ~1,800 cm^2 (~18 %)
+% Charts are drawn at 0.65 width and scaled up 1.35x, so their labels scale too.
+\newcommand{\POSTERBARWIDTH}{13pt}
+\newcommand{\LEVELCHARTHEIGHT}{8cm}
+\def\VOLCHARTHEIGHT{8cm}
+\def\VOLHIGHLIGHT{1}
 
 \makeatletter
 \def\TP@titlegraphictotitledistance{-6cm}
@@ -31,8 +76,9 @@
 % Metadata
 \title{Hierarchical Time Series Forecasting}
 
-\author{A Business - Focused Evaluation of Foundational\\Reconciliation Methods in Retail Demand}
-
+\author{A Business-Focused Evaluation of Foundational\\Reconciliation Methods in Retail Demand\\[0.6em]
+	{\Large Hemanth Jadiswami Prabhakaran \;$\cdot$\; M.Sc.\ Business Intelligence and Data Analytics}\\[0.2em]
+	{\large Examiners: Prof.\ Dr.\ Joachim Schwarz \;$\cdot$\; Prof.\ Dr.-Ing.\ Armando Walter Colombo}}
 
 \titlegraphic{%
 	\includegraphics[height=6.5cm]{images/HochschuleLogo}\hfill
@@ -43,142 +89,161 @@
 
 \begin{document}
 	\maketitle
-	
+
 	\begin{columns}
-		
+
 		% ===================== LEFT COLUMN =====================
 		\column{0.5}
 		\colorlet{blocktitlebgcolor}{blue}
-		
+
 		\block{Problem Description}{
-			% \textbf{Retail Forecasting Complexity:}
-			% Walmart operates 45 U.S. stores with 81 departments, each experiencing complex seasonal, regional, and promotional sales fluctuations. Traditional forecasting methods struggle with the complexity of multiple variables affecting weekly sales patterns.
-			
-			
-			% \textbf{Week-over-Week Prediction Challenge:}
-			% The system must predict weekly sales changes rather than absolute values, accounting for holiday effects, markdown promotions, and macroeconomic indicators across diverse store types and departments.
-			
-			
-			% \textbf{Data Integration Requirements:}
-			% Integration of three distinct datasets (sales history from train.csv, external features from features.csv, and store characteristics from stores.csv) with missing values, outliers, and non-stationary behavior requiring sophisticated preprocessing and modeling approaches.
+			\textbf{Origin:} demand forecasting in aviation MRO (internship, Hamburg) runs across a part
+			hierarchy -- technology class $\rightarrow$ LRU $\rightarrow$ part number. Retail has the same problem.
+
+			\begin{itemize}
+				\item Forecasts must be \textbf{coherent}: every total equals the sum of its parts.
+				\item \textbf{Business importance is uneven}: only \textbf{29} of 30{,}240 item-store series
+				carry 5\,\% of the volume; 27\,\% of the series carry 80\,\%.
+				\item \textbf{Series behave differently}: totals are smooth, single items are mostly zeros.
+				\item Yet reconciliation methods are usually judged by \textbf{one uniform average} over all series.
+			\end{itemize}
+
+			\vspace{0.4em}
+			\textbf{Research question:} How do foundational hierarchical forecasting methods perform across
+			different \textbf{business volume segments} in retail demand, and what follows for business
+			forecasting decisions?\\[0.3em]
+			{\small SQ1 hierarchy levels \;$\cdot$\; SQ2 base model \;$\cdot$\; SQ3 widening from high-volume series to the full population}
 		}
-		
-		\block{Data Overview}{
-			% \textbf{Sources:}
-			% \begin{itemize}
-				% 	\item \textbf{Sales:} Weekly sales per store-department from 2010–2012.
-				% 	\item \textbf{Store Info:} Store type (A/B/C) and size.
-				% 	\item \textbf{External:} Fuel price, temperature, CPI, unemployment, 5 MarkDowns (sparse).
-				% \end{itemize}
-			
-			% \textbf{Findings:}
-			% Holiday spikes (especially Thanksgiving), high sales variance in Type A stores, and weak correlation with macroeconomic indicators.
-			
-			% \begin{center}
-				% 	\includegraphics[width=0.8\linewidth]{images/HolidaySales.png}
-				% \end{center}
+
+		\block{Data \& Hierarchy}{
+			\textbf{M5 Walmart dataset:} 3 states, 10 stores, 3 categories, 7 departments, 3{,}049 items;
+			daily sales 2011--2016 aggregated to \textbf{monthly}
+			$\Rightarrow$ six levels, \textbf{30{,}354 series}.\\[0.3em]
+			\textbf{Train} 02/2011--12/2014 \;$|$\; \textbf{Test} 2015 (scored) \;$|$\; \textbf{Live} 01--07/2016 (dashboard only)
+
+			\vspace{0.6em}
+			\begin{center}
+				\resizebox{0.85\linewidth}{!}{\input{tikz/hierarchyTree}}
+			\end{center}
 		}
-		
+
 		\block{Challenges}{
-			% \textbf{Data Quality Issues:}
-			% \begin{itemize}
-				% 	\item Missing values in promotional markdown columns requiring zero-imputation strategies.
-				% 	\item Outliers due to holiday shopping peaks necessitating 99th percentile clipping.
-				% 	\item Non-stationary behavior from promotional campaigns and seasonal variations.
-				% \end{itemize}
-			
-			% \textbf{Technical Complexity:}
-			% \begin{itemize}
-				% 	\item Holiday effects vary significantly across 45 stores and 81 departments creating sparse store-department combinations.
-				% 	\item Seasonal cycle detection and optimization requiring 20-week period analysis with automated parameter selection.
-				% 	\item Week-over-week change prediction complexity versus absolute value forecasting requiring specialized algorithms.
-				% 	\item Integration of heterogeneous external features with varying predictive power for sales forecasting.
-				% \end{itemize}
+			\begin{enumerate}
+				\item[\textbf{C1}] \textbf{Sparsity:} 68.2\,\% of daily item sales are zero.
+				\item[\textbf{C2}] \textbf{Partial first month:} data starts 29 Jan -- a 3-day ``January'' with only 12.1\,\% of a normal month.
+				\item[\textbf{C3}] \textbf{Dead items:} 25 items have no sales before the train/test split.
+				\item[\textbf{C4}] \textbf{No single root:} CA / TX / WI are three roots, so Top-Down is undefined.
+				\item[\textbf{C5}] \textbf{Negative forecasts:} ETS / Theta produce 2{,}300 / 16{,}345 negative values.
+				\item[\textbf{C6}] \textbf{Scale:} 30{,}354 model fits, some of which fail.
+				\item[\textbf{C7}] \textbf{Consistency:} pipeline and dashboard can drift apart.
+			\end{enumerate}
 		}
-		
+
 		\block{Solutions}{
-			% \textbf{Data Preprocessing Solutions:}
-			% \begin{itemize}
-				% 	\item Comprehensive data cleaning pipeline merging train.csv, features.csv, and stores.csv with automated schema validation.
-				% 	\item Strategic missing value imputation with domain knowledge and outlier management using 99th percentile clipping.
-				% 	\item Feature engineering including time-based features (WeekOfYear, Quarter, DayOfYear) and one-hot encoded holidays and store types.
-				% \end{itemize}
-			
-			% \textbf{Advanced Modeling Approach:}
-			% \begin{itemize}
-				% 	\item Auto ARIMA with pmdarima 2.0.4 for automated parameter optimization and seasonal component detection.
-				% 	\item Exponential Smoothing (Holt-Winters) with triple smoothing components and systematic hyperparameter tuning.
-				% 	\item 20-week seasonal period optimization capturing retail seasonality patterns.
-				% \end{itemize}
+			\textbf{Pipeline along the KDD process}, 3 base models $\times$ 3 reconcilers:
+			\begin{itemize}
+				\item \textbf{Base models:} HistoricAverage (baseline), ETS, Theta -- season length 12.
+				\item \textbf{Reconcilers:} Bottom-Up, Top-Down, MinTrace (\texttt{wls\_struct}).
+				\item \textbf{Evaluation:} sMAPE by hierarchy level \emph{and} by cumulative volume band
+				(top 5\,\% \dots\ 100\,\% of training volume) -- demand planning, not revenue.
+			\end{itemize}
+
+			\vspace{0.3em}
+			\textbf{Own solutions to C1--C7:}
+			\begin{enumerate}
+				\item[\textbf{S1}] Aggregate daily $\rightarrow$ \textbf{monthly}.
+				\item[\textbf{S2}] \textbf{Drop the partial first month} to protect the seasonal index.
+				\item[\textbf{S3}] Fix the item universe on \textbf{training data only}.
+				\item[\textbf{S4}] Add an explicit \textbf{Total root}.
+				\item[\textbf{S5}] \textbf{Clip at 0} before reconciling $\Rightarrow$ fair Bottom-Up vs.\ MinT.
+				\item[\textbf{S6}] HistoricAverage \textbf{fallback} (2.30\,\% of series).
+				\item[\textbf{S7}] \texttt{config.py} as \textbf{single source of truth}.
+			\end{enumerate}
+			{\small\textbf{Validation:} four built-in checks pass -- coherence, Top-Down root, fallback rate, non-root redistribution.}
 		}
-		
+
 		% ===================== RIGHT COLUMN =====================
 		\column{0.5}
 		\colorlet{blocktitlebgcolor}{blue}
-		
+
 		\block{Results}{
-			% \textbf{Model Performance Comparison (WMAE Metrics):}
-			
-			% \begin{center}
-				% 	\begin{tabular}{lcc}
-					% 		\toprule
-					% 		\textbf{Algorithm} & \textbf{Absolute WMAE} & \textbf{Normalized WMAE} \\
-					% 		\midrule
-					% 		Exponential Smoothing & 923.12 & \textbf{3.58\%} \\
-					% 		Auto ARIMA & 1\,156.8 & 4.12\% \\
-					% 		\bottomrule
-					% 	\end{tabular}
-				% \end{center}
-			
-			% \textbf{Performance Achievements:}
-			% The Exponential Smoothing (Holt-Winters) model achieved excellent performance with 3.58\% normalized WMAE, categorized as "Excellent" for business forecasting applications (threshold < 5\%). This enables reliable stock management, staffing optimization, and promotion timing decisions.
-			
-			% \textbf{Feature Importance Analysis:}
-			% The model effectively captured critical predictive patterns including 20-week seasonal optimization cycles, holiday impact (especially Thanksgiving), store type classifications (A, B, C), and consistent week-of-year patterns. Macroeconomic indicators showed limited correlation with weekly sales changes.
+			\textbf{1 -- By hierarchy level} (ETS, reconciled sMAPE, test year 2015)
+			\begin{center}
+				\resizebox{0.88\linewidth}{!}{\begin{minipage}{0.65\linewidth}\input{tikz/levelChart}\end{minipage}}
+			\end{center}
+			\vspace{-0.6em}
+			{\small Item level: Base / Bottom-Up 37.7 \,|\, MinT 40.6 \,|\, Top-Down 40.7\,\%}
+			\begin{itemize}
+				\item \textbf{Bottom-Up} is most accurate at every level above Item, for ETS \emph{and} Theta
+				(Total: 3.94 vs.\ MinT 5.19\,\%) -- against MinT's reputation as optimal.
+			\end{itemize}
+
+			\vspace{0.4em}
+			\textbf{2 -- By volume segment} (bottom level, cumulative top-\% bands)
+			\begin{center}
+				\resizebox{0.88\linewidth}{!}{\begin{minipage}{0.65\linewidth}\input{tikz/volumeChart}\end{minipage}}
+			\end{center}
+			\vspace{-0.6em}
+			\begin{itemize}
+				\item \textbf{Top 5\,\% (29 series):} HistoricAverage 16.6\,\% vs.\ ETS / Theta 23.0\,\%;
+				Top-Down cuts ETS from 23.0 to 17.0\,\%. Both leads hold up to the top 80\,\%.
+				\item \textbf{All 30{,}240 series:} the ranking \textbf{inverts} -- Theta--Bottom-Up 36.3\,\%
+				is best, HistoricAverage 40.9\,\% is worst. The long tail (73\,\% of series, 20\,\% of volume)
+				has shares too erratic for Top-Down.
+			\end{itemize}
+
+			\vspace{0.3em}
+			\textbf{Answer:} no single base model / reconciler dominates --
+			performance is \textbf{level- and segment-dependent}.
 		}
-		
-		\block{System Implementation}{
-			% \textbf{Dual-Application Architecture:}
-			% \begin{itemize}
-				% 	\item Training Application (Port 8501) for model development and evaluation using Python 3.12 environment
-				% 	\item Prediction Application (Port 8502) for production-ready forecasting with pre-trained models
-				% 	\item Cross-platform deployment supporting both local installation and cloud access via Streamlit Community Cloud
-				% \end{itemize}
-			
-			% \textbf{Technical Capabilities:}
-			% \begin{itemize}
-				% 	\item 4-week forecast horizon with reliable accuracy and consistent trend capture
-				% 	\item Interactive visualizations with positive/negative change indicators and export capabilities (CSV/JSON)
-				% 	\item Comprehensive model management with .pkl serialization format
-				% \end{itemize}
-			
-			% \begin{center}
-				% 	\includegraphics[width=0.7\linewidth]{images/result.png}
-				% \end{center}
+
+		\block{Application: Hierarchical Forecast Explorer}{
+			\begin{minipage}[c]{0.58\linewidth}
+				\includegraphics[width=\linewidth]{images/DashboardOverview}
+			\end{minipage}\hfill
+			\begin{minipage}[c]{0.39\linewidth}
+				\begin{itemize}
+					\item Drill-down Total $\rightarrow$ Item
+					\item Base vs.\ reconciled forecasts
+					\item Train / test / live shading
+					\item Streamlit Community Cloud
+				\end{itemize}
+			\end{minipage}
 		}
-		
-		\block{Business Impact \& Future Work}{
-			% \textbf{Practical Applications:}
-			% \begin{itemize}
-				% 	\item Actionable 4-week forecasts of week-over-week sales changes with positive values indicating sales increases and negative values representing decreases
-				% 	\item Enhanced decision support for retail operations planning and resource allocation
-				% 	\item Academic research tool for time series analysis learning and business analytics education
-				% \end{itemize}
-			
-			% \textbf{Future Enhancements:}
-			% \begin{itemize}
-				% 	\item Extension of forecast horizon beyond current 4-week limitation with enhanced accuracy validation
-				% 	\item Implementation of ensemble methods combining multiple forecasting algorithms for improved robustness
-				% 	\item Integration of real-time data feeds and automated model updating capabilities
-				% 	\item Development of mobile application interface and enhanced accessibility features
-				% \end{itemize}
+
+		\block{Conclusion \& Recommendations}{
+			\begin{enumerate}
+				\item \textbf{Match the method to the decision:} top-line and high-volume planning
+				$\rightarrow$ HistoricAverage or Top-Down; item replenishment and long tail
+				$\rightarrow$ Bottom-Up with ETS / Theta.
+				\item \textbf{Check the MinT variant} before trusting its ``optimality''.
+				\item \textbf{Treat the naive baseline as a real competitor.}
+			\end{enumerate}
+			\textbf{Limitations:} MinT only as \texttt{wls\_struct}; one dataset; monthly level only.\\
+			\textbf{Future work:} shrinkage-based MinT; transfer to the MRO hierarchy; monitor
+			fallback rate and sMAPE per segment.
 		}
-		
-		\block{Application QR Codes \& Data Set Links}{
-			% \begin{center}
-				% 	\includegraphics[width=0.6\linewidth]{images/StaticQR.png}
-				% \end{center}
+
+		\block{Live Dashboard \& Repository}{
+			\begin{minipage}[c]{0.22\linewidth}
+				\centering
+				\qrcode[height=6cm]{\DASHBOARDURL}\\[0.3em]
+				{\small Live dashboard}
+			\end{minipage}\hfill
+			\begin{minipage}[c]{0.22\linewidth}
+				\centering
+				\qrcode[height=6cm]{\REPOURL}\\[0.3em]
+				{\small GitHub repo}
+			\end{minipage}\hfill
+			\begin{minipage}[c]{0.5\linewidth}
+				\footnotesize
+				\textbf{References}\\
+				Makridakis et al.\ (2022): M5 accuracy competition \\
+				Wickramasuriya et al.\ (2019): MinTrace \\
+				Hyndman et al.\ (2008): ETS \\
+				Assimakopoulos \& Nikolopoulos (2000): Theta
+			\end{minipage}
 		}
-		
+
 	\end{columns}
 \end{document}

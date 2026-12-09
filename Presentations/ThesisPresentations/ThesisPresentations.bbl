@@ -16,5 +16,337 @@
   {}
 \endgroup
 
-\datalist[entry]{anyt/global//global/global/global}\enddatalist
+\datalist[entry]{anyt/global//global/global/global}
+  \entry{Assimakopoulos:2000}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=AV}{%
+         family={Assimakopoulos},
+         familyi={A\bibinitperiod},
+         given={Vassilis},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=NK}{%
+         family={Nikolopoulos},
+         familyi={N\bibinitperiod},
+         given={Konstantinos},
+         giveni={K\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Elsevier}%
+    }
+    \strng{namehash}{AVNK1}
+    \strng{fullhash}{AVNK1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{AN00}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \verb{doi}
+    \verb 10.1016/S0169-2070(00)00066-2
+    \endverb
+    \field{number}{4}
+    \field{pages}{521\bibrangedash 530}
+    \field{title}{The theta model: a decomposition approach to forecasting}
+    \verb{url}
+    \verb https://doi.org/10.1016/S0169-2070(00)00066-2
+    \endverb
+    \field{volume}{16}
+    \field{journaltitle}{International Journal of Forecasting}
+    \field{year}{2000}
+  \endentry
+
+  \entry{Fayyad:1996}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=FU}{%
+         family={Fayyad},
+         familyi={F\bibinitperiod},
+         given={Usama},
+         giveni={U\bibinitperiod},
+      }}%
+      {{hash=PSG}{%
+         family={Piatetsky-Shapiro},
+         familyi={P\bibinithyphendelim S\bibinitperiod},
+         given={Gregory},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=SP}{%
+         family={Smyth},
+         familyi={S\bibinitperiod},
+         given={Padhraic},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{FUPSGSP1}
+    \strng{fullhash}{FUPSGSP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{FPSS96}
+    \field{sortinit}{F}
+    \field{sortinithash}{F}
+    \verb{doi}
+    \verb 10.1609/aimag.v17i3.1230
+    \endverb
+    \field{number}{3}
+    \field{pages}{37\bibrangedash 54}
+    \field{title}{From data mining to knowledge discovery in databases}
+    \verb{url}
+    \verb https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/123
+    \verb 0
+    \endverb
+    \field{volume}{17}
+    \field{journaltitle}{AI Magazine}
+    \field{year}{1996}
+  \endentry
+
+  \entry{Gross:1990}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=GCW}{%
+         family={Gross},
+         familyi={G\bibinitperiod},
+         given={Charles\bibnamedelima W.},
+         giveni={C\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+      {{hash=SJE}{%
+         family={Sohl},
+         familyi={S\bibinitperiod},
+         given={Jeffrey\bibnamedelima E.},
+         giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{GCWSJE1}
+    \strng{fullhash}{GCWSJE1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{GS90}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{number}{3}
+    \field{pages}{233\bibrangedash 254}
+    \field{title}{Disaggregation methods to expedite product line forecasting}
+    \field{volume}{9}
+    \field{journaltitle}{Journal of Forecasting}
+    \field{year}{1990}
+  \endentry
+
+  \entry{Hewamalage:2021}{article}{}{}
+    \name{author}{4}{}{%
+      {{hash=HH}{%
+         family={Hewamalage},
+         familyi={H\bibinitperiod},
+         given={Hansika},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=MMP}{%
+         family={Montero-Manso},
+         familyi={M\bibinithyphendelim M\bibinitperiod},
+         given={Pablo},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=BC}{%
+         family={Bergmeir},
+         familyi={B\bibinitperiod},
+         given={Christoph},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=HRJ}{%
+         family={Hyndman},
+         familyi={H\bibinitperiod},
+         given={Rob\bibnamedelima J},
+         giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HH+1}
+    \strng{fullhash}{HHMMPBCHRJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{Hew+21}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{title}{A look at the evaluation setup of the M5 forecasting
+  competition}
+    \verb{url}
+    \verb https://arxiv.org/abs/2108.03588
+    \endverb
+    \field{journaltitle}{arXiv preprint arXiv:2108.03588}
+    \field{year}{2021}
+  \endentry
+
+  \entry{Hyndman:2008}{book}{}{}
+    \name{author}{4}{}{%
+      {{hash=HRJ}{%
+         family={Hyndman},
+         familyi={H\bibinitperiod},
+         given={Rob\bibnamedelima J.},
+         giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=KAB}{%
+         family={Koehler},
+         familyi={K\bibinitperiod},
+         given={Anne\bibnamedelima B.},
+         giveni={A\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+      {{hash=OJK}{%
+         family={Ord},
+         familyi={O\bibinitperiod},
+         given={J.\bibnamedelima Keith},
+         giveni={J\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+      {{hash=SRD}{%
+         family={Snyder},
+         familyi={S\bibinitperiod},
+         given={Ralph\bibnamedelima D.},
+         giveni={R\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Springer}%
+    }
+    \strng{namehash}{HRJ+1}
+    \strng{fullhash}{HRJKABOJKSRD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{Hyn+08}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \verb{doi}
+    \verb 10.1007/978-3-540-71918-2
+    \endverb
+    \field{series}{Springer Series in Statistics}
+    \field{title}{Forecasting with Exponential Smoothing: The State Space
+  Approach}
+    \verb{url}
+    \verb https://doi.org/10.1007/978-3-540-71918-2
+    \endverb
+    \list{location}{1}{%
+      {Berlin, Germany}%
+    }
+    \field{year}{2008}
+  \endentry
+
+  \entry{MakridakisHibon:2000}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=MS}{%
+         family={Makridakis},
+         familyi={M\bibinitperiod},
+         given={Spyros},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=HM}{%
+         family={Hibon},
+         familyi={H\bibinitperiod},
+         given={Michele},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MSHM1}
+    \strng{fullhash}{MSHM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{MH00}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+    \verb{doi}
+    \verb 10.1016/S0169-2070(00)00057-1
+    \endverb
+    \field{number}{4}
+    \field{pages}{451\bibrangedash 476}
+    \field{title}{The M3-Competition: Results, Conclusions and Implications}
+    \field{volume}{16}
+    \field{journaltitle}{International Journal of Forecasting}
+    \field{year}{2000}
+  \endentry
+
+  \entry{Makridakis:2022}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=MS}{%
+         family={Makridakis},
+         familyi={M\bibinitperiod},
+         given={Spyros},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=SE}{%
+         family={Spiliotis},
+         familyi={S\bibinitperiod},
+         given={Evangelos},
+         giveni={E\bibinitperiod},
+      }}%
+      {{hash=AV}{%
+         family={Assimakopoulos},
+         familyi={A\bibinitperiod},
+         given={Vassilios},
+         giveni={V\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Elsevier}%
+    }
+    \strng{namehash}{MSSEAV1}
+    \strng{fullhash}{MSSEAV1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{MSA22}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+    \verb{doi}
+    \verb 10.1016/j.ijforecast.2021.11.013
+    \endverb
+    \field{number}{4}
+    \field{pages}{1346\bibrangedash 1364}
+    \field{title}{M5 accuracy competition: Results, findings, and conclusions}
+    \verb{url}
+    \verb https://doi.org/10.1016/j.ijforecast.2021.11.013
+    \endverb
+    \field{volume}{38}
+    \field{journaltitle}{International Journal of Forecasting}
+    \field{year}{2022}
+  \endentry
+
+  \entry{Wickramasuriya:2019}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=WSL}{%
+         family={Wickramasuriya},
+         familyi={W\bibinitperiod},
+         given={Shanika\bibnamedelima L.},
+         giveni={S\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=AG}{%
+         family={Athanasopoulos},
+         familyi={A\bibinitperiod},
+         given={George},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=HRJ}{%
+         family={Hyndman},
+         familyi={H\bibinitperiod},
+         given={Rob\bibnamedelima J.},
+         giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{2}{%
+      {Taylor}%
+      {Francis}%
+    }
+    \strng{namehash}{WSLAGHRJ1}
+    \strng{fullhash}{WSLAGHRJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{WAH19}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+    \verb{doi}
+    \verb 10.1080/01621459.2018.1448825
+    \endverb
+    \field{number}{526}
+    \field{pages}{804\bibrangedash 819}
+    \field{title}{Optimal forecast reconciliation for hierarchical and grouped
+  time series through trace minimization}
+    \verb{url}
+    \verb https://doi.org/10.1080/01621459.2018.1448825
+    \endverb
+    \field{volume}{114}
+    \field{journaltitle}{Journal of the American Statistical Association}
+    \field{year}{2019}
+  \endentry
+\enddatalist
 \endinput

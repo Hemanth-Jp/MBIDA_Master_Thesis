@@ -4,7 +4,7 @@
 % Based on original template
 %
 % !TeX encoding = utf8
-% !TeX root = walmart_slides
+% !TeX root = ../ThesisPresentations.tex
 %
 %%%%%%
 
@@ -41,10 +41,38 @@
 \usetikzlibrary{decorations.markings} %Für => pfeile
 \usetikzlibrary{calc,patterns,decorations.pathmorphing,decorations.markings}
 
+%Added for the thesis defense presentation
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{booktabs}
+\usepackage{qrcode}                 % QR code generated directly in LaTeX
+\usepackage{appendixnumberbeamer}   % backup slides are not counted
+\setbeamertemplate{frametitle continuation}{}   % no " I", " II" on frame titles
+\newcommand{\DASHBOARDURL}{https://m5-hierarchical-forecast-explorer.streamlit.app/}
+
+% Fixed colours for the result charts (one colour per reconciler)
+\definecolor{cBase}{RGB}{150,150,150}
+\definecolor{cBU}{RGB}{0,128,64}
+\definecolor{cMinT}{RGB}{120,60,160}
+\definecolor{cTD}{RGB}{220,120,0}
+\definecolor{cHA}{RGB}{0,59,95}
+
+% Colours of the user-manual figures (copied from Manual/General/ManualStyles.tex)
+\definecolor{AppRed}{HTML}{FF4B4B}       % Streamlit primary red
+\definecolor{ManBlue}{HTML}{1F4E79}
+\definecolor{ManBlueLight}{HTML}{DCE8F4}
+\definecolor{ManGreen}{HTML}{2E7D32}
+\definecolor{ManGrey}{HTML}{6B6B6B}
+\definecolor{ManGreyLight}{HTML}{EEEEEE}
+
 %Für urls in Quellen
 \usepackage{url}
 
 \usepackage[natbib=true,style=alphabetic,backend=bibtex,useprefix=true]{biblatex}
+% URLs are left out on the slides (DOIs stay) to keep the source list short.
+% \AtEveryBibitem is preamble-only, so it lives here and not in quellen.tex.
+\AtEveryBibitem{\clearfield{url}\clearfield{urlyear}\clearfield{urlmonth}\clearfield{urlday}}
 
 %Formatierungen
 \mode<presentation>
@@ -53,9 +81,9 @@
 \begin{beamercolorbox}[rounded=true, center]{bgcolor}
 \begin{columns}[T]
 \begin{column}{9cm}
-{\color{gray}\begin{tiny}Hochschule Emden/Leer\end{tiny}} \\ 
-{\color{gray}\begin{tiny}Abteilung Maschinenbau\end{tiny}} \\ 
-{\color{gray}\begin{tiny}MSR-Labor\end{tiny}} \\
+{\color{gray}\begin{tiny}University of Applied Sciences Emden/Leer\end{tiny}} \\ 
+{\color{gray}\begin{tiny}Faculty of Technology\end{tiny}} \\ 
+{\color{gray}\begin{tiny}Mechanical Engineering Department\end{tiny}} \\
 \end{column}
 \begin{column}{2cm}
 \includegraphics[scale=0.25]{img/technik.jpg}

@@ -1,0 +1,46 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2026-11-30 $
+% $Pfad: GitHub/MBIDA_Master_Thesis/Presentations/ThesisPresentations/slides/application.tex $
+% $Version: 1 $
+%
+% $Project: MBIDA Master Thesis - Hierarchical Time Series Forecasting $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Application}
+
+%-------------------------------------------------------------------
+\STANDARD{Application: Hierarchical Forecast Explorer}
+{
+  \begin{columns}[T]
+    \begin{column}{0.68\textwidth}
+      \includegraphics[width=\linewidth]{images/systemArchitecture/DashboardOverview}\\[0.6ex]
+      \includegraphics[width=\linewidth]{images/systemArchitecture/deploymentFlowDiagram}
+    \end{column}
+
+    \begin{column}{0.3\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item Cascading drill-down\\ Total $\rightarrow$ Item
+        \item Base vs.\ reconciled forecasts
+        \item Train / test / live shading
+      \end{itemize}
+
+      \vspace{0.3cm}
+      \centering
+      \qrcode[height=2.3cm]{\DASHBOARDURL}\\[0.5ex]
+      {\scriptsize Live dashboard\\(Streamlit Community Cloud)}
+    \end{column}
+  \end{columns}
+}
+
+\MYNOTE
+{
+  [0:45] All results are explorable in a Streamlit dashboard. You drill
+  down the hierarchy and compare base and reconciled forecasts. The
+  pipeline writes four Parquet files, a git push triggers the rebuild on
+  Streamlit Cloud. The QR code opens it - I am happy to demo it live in
+  the questions.
+}

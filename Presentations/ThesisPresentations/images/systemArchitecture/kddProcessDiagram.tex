@@ -1,0 +1,52 @@
+% KDD process mapped to this thesis's pipeline steps.
+% Rebuilt from report/tikz/05Methodology/kddProcessDiagram.tex (thesis Fig. 5.1):
+% identical stages, labels, texts and colours; only the layout changed from a
+% vertical stack to a 3+2 snake so it fits a 4:3 slide.
+\begin{tikzpicture}[
+	stage/.style     = {rectangle, rounded corners=4pt, line width=1pt, minimum width=3.0cm,
+		minimum height=0.65cm, align=center, font=\footnotesize\sffamily\bfseries},
+	c1/.style        = {fill=blue!18,   draw=blue!70!black},
+	c2/.style        = {fill=teal!20,   draw=teal!70!black},
+	c3/.style        = {fill=green!20,  draw=green!60!black},
+	c4/.style        = {fill=purple!18, draw=purple!70!black},
+	c5/.style        = {fill=orange!20, draw=orange!75!black},
+	detail/.style    = {align=center, font=\scriptsize, text width=3.15cm, text=black!90},
+	pkglabel/.style  = {font=\scriptsize\bfseries\sffamily, anchor=north west},
+	panelbg/.style   = {rectangle, rounded corners=6pt, draw=none, minimum width=3.45cm, minimum height=2.75cm},
+	arrow/.style     = {-{Latex[length=2.5mm, width=1.8mm]}, line width=1.2pt, black!80}
+	]
+
+	% ---------- row 1: Stage 1 -> 2 -> 3 ----------
+	\node[panelbg, fill=blue!8] (p1) at (0, 0) {};
+	\node[pkglabel, blue!75!black] at ([xshift=4pt, yshift=-3pt]p1.north west) {Stage 1: Input};
+	\node[stage, c1] (s1) at (0, 0.35) {Selection};
+	\node[detail, anchor=north] at ([yshift=-4pt]s1.south) {Raw M5 sales and calendar files; hierarchy columns identified};
+
+	\node[panelbg, fill=teal!8] (p2) at (3.95, 0) {};
+	\node[pkglabel, teal!75!black] at ([xshift=4pt, yshift=-3pt]p2.north west) {Stage 2: Preparation};
+	\node[stage, c2] (s2) at (3.95, 0.35) {Preprocessing};
+	\node[detail, anchor=north] at ([yshift=-4pt]s2.south) {Daily $\rightarrow$ monthly aggregation; partial first month dropped; item universe fixed on training data};
+
+	\node[panelbg, fill=green!8] (p3) at (7.9, 0) {};
+	\node[pkglabel, green!65!black] at ([xshift=4pt, yshift=-3pt]p3.north west) {Stage 3: Feature Engineering};
+	\node[stage, c3] (s3) at (7.9, 0.35) {Transformation};
+	\node[detail, anchor=north] at ([yshift=-4pt]s3.south) {Full item--store--month grid built; hierarchy aggregated with an explicit Total root};
+
+	% ---------- row 2: Stage 4 <- under 3, Stage 5 under 2 ----------
+	\node[panelbg, fill=purple!8] (p4) at (7.9, -3.35) {};
+	\node[pkglabel, purple!75!black] at ([xshift=4pt, yshift=-3pt]p4.north west) {Stage 4: Modeling};
+	\node[stage, c4] (s4) at (7.9, -3.0) {Data Mining};
+	\node[detail, anchor=north] at ([yshift=-4pt]s4.south) {HistoricAverage, ETS, Theta fitted; Bottom-Up, MinTrace, Top-Down reconciliation applied};
+
+	\node[panelbg, fill=orange!8] (p5) at (3.95, -3.35) {};
+	\node[pkglabel, orange!80!black] at ([xshift=4pt, yshift=-3pt]p5.north west) {Stage 5: Assessment};
+	\node[stage, c5, font=\scriptsize\sffamily\bfseries] (s5) at (3.95, -3.0) {Interpretation / Evaluation};
+	\node[detail, anchor=north] at ([yshift=-4pt]s5.south) {sMAPE by hierarchy level and by volume segment; results interpreted against SQ1--SQ3};
+
+	% ---------- connectors ----------
+	\draw[arrow] (p1.east) -- (p2.west);
+	\draw[arrow] (p2.east) -- (p3.west);
+	\draw[arrow] (p3.south) -- (p4.north);
+	\draw[arrow] (p4.west) -- (p5.east);
+
+\end{tikzpicture}

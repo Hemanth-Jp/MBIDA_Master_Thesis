@@ -1,32 +1,26 @@
 %%%%%%%%%%%%%%%%%%%%%%%%
 %
 % $Autor: Hemanth Jadiswami Prabhakaran $
-% $Datum: 2025-06-25 13:23:15Z $
-% $Pfad: GitHub/BA25-01-Time-Series/Presentations/WalmartSalesForecastingPresentations/slides/quellen.tex $
-% $Version: 1 $
+% $Datum: 2026-11-30 $
+% $Pfad: GitHub/MBIDA_Master_Thesis/Presentations/ThesisPresentations/slides/quellen.tex $
+% $Version: 2 $
 %
-% $Project: BA25-Time-Series-Algorithms $
+% $Project: MBIDA Master Thesis - Hierarchical Time Series Forecasting $
 %
 %%%%%%%%%%%%%%%%%%%%%%%%
 
-
 %
 % !TeX encoding = utf8
-% !TeX root = Rename
+% !TeX root = ../ThesisPresentations.tex
 %
 %%%%%%
 
-\Mysection{Sources}
+% Only sources cited on the slides are listed (no \nocite{*});
+% the full list is in the thesis report.
 
-
-\begin{frame}[allowframebreaks]{Quellen}
- 
-  
-  \nocite{*}
-
-  {\tiny 
-%  \bibliographystyle{unsrturl}
-    \printbibliography %Prints bibliography
-  }
-
+% No braces group around \printbibliography: content inside a { } group
+% cannot be split across frames by allowframebreaks.
+\renewcommand*{\bibfont}{\scriptsize}
+\begin{frame}[allowframebreaks]{Sources}
+  \printbibliography[heading=none]
 \end{frame}

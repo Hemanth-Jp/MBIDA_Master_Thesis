@@ -84,7 +84,7 @@
       <file>ThesisPresentations-blx.bib</file>
     </requires>
     <requires type="editable">
-      <file>Documents/MyLiterature.bib</file>
+      <file>../../Documents/MyLiterature.bib</file>
     </requires>
     <requires type="static">
       <file>biblatex.bst</file>

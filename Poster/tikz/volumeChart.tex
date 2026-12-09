@@ -1,0 +1,44 @@
+% Poster copy: legend always shown and placed below the axis; poster scales the chart up 1.35x.
+% sMAPE (%) by cumulative volume segment (bottom level only), test period.
+% Data: thesis Tables 9.4 and 9.5. Redrawn from Fig. 9.2 as vector graphics for the slides.
+% Set \def\VOLCHARTHEIGHT{..} for the plot height.
+% Set \def\VOLHIGHLIGHT{1} before \input to highlight the long-tail reversal at the 100 % bucket.
+\begin{tikzpicture}
+	\begin{axis}[
+		width=\linewidth, height=\VOLCHARTHEIGHT,
+		ymin=14, ymax=47,
+		ylabel={sMAPE (\%)},
+		xlabel={Top \% of training volume (cumulative)},
+		label style={font=\scriptsize},
+		symbolic x coords={5,10,20,50,80,100},
+		xtick=data,
+		xticklabels={5\,\%,10\,\%,20\,\%,50\,\%,80\,\%,100\,\%},
+		tick label style={font=\scriptsize},
+		enlarge x limits=0.06,
+		legend style={font=\scriptsize, at={(0.5,-0.32)}, anchor=north,
+			draw=none, fill=white, fill opacity=0.85, text opacity=1, legend columns=3},
+		ymajorgrids, grid style={gray!25},
+		axis lines*=left,
+		mark size=1.6pt, thick,
+		]
+		% HistoricAverage (base = reconciled, coherent by construction)
+		\addplot[color=cHA, mark=diamond*]
+			coordinates {(5,16.61) (10,22.51) (20,27.89) (50,28.88) (80,29.68) (100,40.91)};
+		% ETS
+		\addplot[color=cBU, mark=*]
+			coordinates {(5,22.97) (10,29.88) (20,33.43) (50,31.93) (80,31.84) (100,37.72)};
+		\addplot[color=cTD, mark=*, dashed]
+			coordinates {(5,16.98) (10,22.91) (20,28.14) (50,28.99) (80,29.69) (100,40.74)};
+		% Theta
+		\addplot[color=cBU!60!black, mark=square*, densely dotted]
+			coordinates {(5,22.97) (10,30.41) (20,32.79) (50,31.04) (80,31.10) (100,36.32)};
+		\addplot[color=cTD!70!black, mark=square*, dashdotted]
+			coordinates {(5,17.47) (10,23.42) (20,28.48) (50,29.16) (80,29.73) (100,40.54)};
+		\legend{HistoricAverage, ETS -- Bottom-Up, ETS -- Top-Down, Theta -- Bottom-Up, Theta -- Top-Down}
+
+		\ifnum\VOLHIGHLIGHT=1
+			\draw[red, very thick, rounded corners] ([xshift=-10pt]axis cs:100,35) rectangle ([xshift=10pt]axis cs:100,42.3);
+			\node[red, font=\scriptsize\bfseries, anchor=east] at ([xshift=-12pt]axis cs:100,44) {reversal};
+		\fi
+	\end{axis}
+\end{tikzpicture}

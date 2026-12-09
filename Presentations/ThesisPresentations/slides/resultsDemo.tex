@@ -1,175 +1,156 @@
 %%%%%%%%%%%%%%%%%%%%%%%%
 %
 % $Autor: Hemanth Jadiswami Prabhakaran $
-% $Datum: 2025-06-25 13:25:55Z $
-% $Pfad: GitHub/BA25-01-Time-Series/Presentations/WalmartSalesForecastingPresentations/slides/resultsDemo.tex $
-% $Version: 1 $
+% $Datum: 2026-12-02 $
+% $Pfad: GitHub/MBIDA_Master_Thesis/Presentations/ThesisPresentations/slides/resultsDemo.tex $
+% $Version: 3 $
 %
-% $Project: BA25-Time-Series $
+% $Project: MBIDA Master Thesis - Hierarchical Time Series Forecasting $
 %
 %%%%%%%%%%%%%%%%%%%%%%%%
 
+\section{Results}
 
+%-------------------------------------------------------------------
+\STANDARD{Result 1: By Hierarchy Level}
+{
+  \framesubtitle{Accuracy by level, and the Bottom-Up surprise (ETS shown)}
 
-\Mysection{Results \& Performance}
+  \begin{center}
+    \input{images/resultsDemo/levelChart}
+  \end{center}
+  \vspace{-0.35cm}
+  {\scriptsize Item level: Base / Bottom-Up 37.7 \,|\, MinT 40.6 \,|\, Top-Down 40.7 \,(\%)}
 
-\STANDARD{Model Performance Results}
-{ 
-	\framesubtitle{Quantitative Evaluation \& Benchmarking}
-	
-	\begin{figure}
-		\centering
-		\input{images/resultsDemo/modelPerformance}
-		\caption{Model Performance Comparison (WMAE Scores)}
-	\end{figure}
-	
-	\vspace{0.5cm}
-	
-	\begin{block}{Performance Metrics}
-		\begin{itemize}
-			\item \textbf{Default Model}: Holt-Winters
-			\item \textbf{WMAE}: 3.58\% (Excellent category)
-			\item \textbf{Absolute Error}: \$923.12 weekly
-			\item \textbf{Forecast Horizon}: 4 weeks
-		\end{itemize}
-	\end{block}
-	
-	\begin{alertblock}{Business Impact}
-		\begin{itemize}
-			\item \textbf{95\%+ Accuracy} for business planning
-			\item \textbf{Reliable predictions} for inventory management
-			\item \textbf{Seasonal patterns} effectively captured
-			\item \textbf{Holiday effects} properly modeled
-		\end{itemize}
-	\end{alertblock}
+  \vspace{0.15cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Base models}
+        \scriptsize
+        \begin{itemize}
+          \item Error jumps Department $\rightarrow$ Item:\\
+            ${\sim}3\times$ HistoricAverage, ${\sim}5\times$ ETS/Theta
+          \item Theta best base model except Department;
+            HistoricAverage worst except Item
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Reconciled}
+        \scriptsize
+        \begin{itemize}
+          \item \textbf{Bottom-Up} most accurate at every level above Item,
+            for ETS \emph{and} Theta
+          \item Total: BU 3.94 / MinT 5.19 / base 5.53\,\%
+        \end{itemize}
+        \textbf{Possible reasons:} \texttt{wls\_struct} = series count only;
+        upper levels already stable
+      \end{block}
+    \end{column}
+  \end{columns}
 }
 
-\MYNOTE{
-	This slide presents the quantitative results, showing that our system achieves 
-	excellent performance compared to baseline methods.
+\MYNOTE
+{
+  [1:45] First view: by hierarchy level. For the base models, error jumps
+  sharply at the last step from department to item - that is the
+  sparsity. Theta is the best base model almost everywhere, the flat
+  average the worst. After reconciliation, green Bottom-Up is the most
+  accurate at every level above item, for both ETS and Theta: at Total 3.9
+  percent versus 5.2 for MinT. That is against MinT's reputation as
+  optimal. Two candidate explanations: the wls_struct variant only weights
+  by the number of series, not by real error variance, and the upper levels
+  are already smooth, so there is little left to correct.
 }
 
-\STANDARD{System Performance \& Capabilities}
-{ 
-	\framesubtitle{Technical Performance Metrics}
-	
-	\begin{block}{Processing Performance}
-		\begin{itemize}
-			\item \textbf{Model Loading}: Less than 5 seconds
-			\item \textbf{Forecast Generation}: Less than 5 second
-			\item \textbf{Visualization Rendering}: 1-5 seconds
-			\item \textbf{Data Export}: Less than 10 second
-		\end{itemize}
-	\end{block}
-	
-	\begin{block}{Scalability}
-		\begin{itemize}
-			\item \textbf{Cloud Users}: 50+ concurrent
-			\item \textbf{Dataset Size}: Up to 200MB
-			\item \textbf{Time Series}: 4,400+ supported
-			\item \textbf{Memory Usage}: Optimized for web deployment
-		\end{itemize}
-	\end{block}
-	
-	\begin{figure}
-		\centering
-		\input{images/resultsDemo/systemCapabilities}
-		\caption{Overall System Performance}
-	\end{figure}
-	
-	\begin{exampleblock}{Key Achievements}
-		\textbf{End-to-End Workflow}: From data upload to business insights in under 10 minutes, 
-		making sophisticated forecasting accessible to business users without technical expertise.
-	\end{exampleblock}
+%-------------------------------------------------------------------
+\STANDARD{Result 2: By Volume Segment}
+{
+  \framesubtitle{The high-volume surprises}
+
+  \begin{center}
+    \def\VOLHIGHLIGHT{0}\def\VOLCHARTHEIGHT{4.3cm}
+    \input{images/resultsDemo/volumeChart}
+  \end{center}
+
+  \vspace{-0.25cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Baseline wins the top}
+        \scriptsize
+        \begin{itemize}
+          \item HistoricAverage best base model up to the top 80\,\%
+          \item Top 5\,\% (29 series): \textbf{16.6\,\%} vs.\ ETS / Theta 23.0\,\%
+          \item Likely: seasonal fit on 4 years of data picks up noise
+            \cite{MakridakisHibon:2000}
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Top-Down wins the top}
+        \scriptsize
+        \begin{itemize}
+          \item Top-Down cuts ETS from \textbf{23.0 $\rightarrow$ 17.0\,\%} (top 5\,\%)
+          \item Lead holds up to the top 80\,\%
+          \item Historical shares are stable for big sellers
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
 }
 
-\MYNOTE{
-	Emphasize the practical performance characteristics that make the system 
-	suitable for real-world business use.
+\MYNOTE
+{
+  [1:45] Second view: by volume, starting with the 29 biggest series and
+  widening to all of them. Two surprises. The flat HistoricAverage - dark
+  blue - is the best base model up to the top 80 percent, six points ahead
+  of ETS and Theta at the top: with only four years of monthly data, the
+  seasonal models seem to fit noise as if it were a pattern. And Top-Down,
+  the weakest reconciler by level, is now the best: the dashed lines.
+  Historical shares are stable for big sellers, so splitting the total by
+  them works well.
 }
 
-\STANDARD{Live System Demonstration}
-{ 
-	\framesubtitle{Interactive Forecasting in Action}
-	
-	% Two-column layout for Demo Agenda and What to Expect
-	\begin{columns}
-		\begin{column}{0.48\textwidth}
-			\begin{block}{Demo Agenda}
-				\begin{enumerate}
-					\item \textbf{Access} cloud application
-					\item \textbf{Load} default model
-					\item \textbf{Generate} 4-week forecast
-					\item \textbf{Interpret} results
-					\item \textbf{Export} data
-					\item \textbf{Show} training interface
-				\end{enumerate}
-			\end{block}
-		\end{column}
-		
-		\begin{column}{0.48\textwidth}
-			\begin{block}{What to Expect}
-				\begin{itemize}
-					\item \textbf{Model Performance}: 3.58\% WMAE display
-					\item \textbf{Interactive Charts}: Color-coded forecasts
-					\item \textbf{Business Insights}: Week-over-week changes
-					\item \textbf{Export Options}: CSV/JSON downloads
-				\end{itemize}
-			\end{block}
-		\end{column}
-	\end{columns}
-\begin{alertblock}{Live URLs}
-	\textbf{Prediction App}: \url{walmart-sales-prediction-app-py.streamlit.app}
-	
-	\textbf{Training App}: \url{walmart-sales-training-app-py.streamlit.app}
-	
-	\vspace{0.2cm}
-	\centering
-	\includegraphics[width=0.7\textwidth]{images/resultsDemo/StaticQR.png}
+%-------------------------------------------------------------------
+\STANDARD{Result 3: The Long-Tail Reversal}
+{
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \def\VOLHIGHLIGHT{1}\def\VOLCHARTHEIGHT{4.6cm}
+      \input{images/resultsDemo/volumeChart}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \footnotesize
+      At 100\,\% (all 30{,}240 series) the ranking \textbf{inverts}:\\[0.5ex]
+      \begin{tabular}{@{}lr@{}}
+        Theta -- Bottom-Up & \textbf{36.3\,\%} \\
+        ETS -- Bottom-Up   & 37.7\,\% \\
+        Theta -- Top-Down  & 40.5\,\% \\
+        HistoricAverage    & 40.9\,\%
+      \end{tabular}\\[1ex]
+      Long tail = 73\,\% of series, 20\,\% of volume: shares too small and
+      erratic for Top-Down.
+    \end{column}
+  \end{columns}
 
-\end{alertblock}
-
-\begin{exampleblock}{Backup Plan}
-	Locals Streamlit Apps run if live demo encounters technical issues. ! :) 
-\end{exampleblock}
-
+  \vspace{0.05cm}
+  \begin{block}{Answers}
+    \scriptsize
+    \textbf{SQ1}: Yes -- Bottom-Up best above Item level; Top-Down weakest in the level view.\\
+    \textbf{SQ2}: Yes -- HistoricAverage is already coherent; reconciliation only does real work for ETS/Theta.\\
+    \textbf{SQ3}: The gap does not just narrow, it \textbf{inverts}: HistoricAverage / Top-Down
+    lead the top segments, Bottom-Up ETS/Theta lead the full population.\\
+    \textbf{Primary RQ}: No single combination dominates -- performance is segment- and level-dependent.
+  \end{block}
 }
 
-\STANDARD{Results Interpretation}
-{ 
-	\framesubtitle{Understanding Business Insights}
-	
-	\begin{figure}
-		\centering
-			\includegraphics[width=0.9\textwidth]{images/resultsDemo/ExamplePlot.png}
-			%	\includegraphics[width=0.9\textwidth]{images/resultsDemo/ExamplePlotETS.png}
-		\caption{Sample Forecast Output}
-	\end{figure}
-	
-	\begin{block}{Key Insights}
-		\begin{itemize}
-			\item \textbf{Green Bars}: Sales increase from previous week
-			\item \textbf{Red Bars}: Sales decrease from previous week
-			\item \textbf{Values}: Dollar amount of change
-			\item \textbf{Trend}: Overall direction assessment
-		\end{itemize}
-	\end{block}
-	
-	\begin{block}{Business Actions}
-		\begin{itemize}
-			\item \textbf{Positive Weeks}: Prepare inventory, schedule staff
-			\item \textbf{Negative Weeks}: Optimize costs, plan promotions
-			\item \textbf{Cumulative}: Overall month planning
-		\end{itemize}
-	\end{block}
-	
-	\begin{alertblock}{Important Note}
-		Forecasts show \textbf{week-over-week changes}, not absolute sales values. 
-		This enables better understanding of sales momentum and trend direction.
-	\end{alertblock}
-}
-
-\MYNOTE{
-	This slide is crucial for ensuring the audience understands how to interpret 
-	the forecast results correctly. Emphasize the business application aspect.
+\MYNOTE
+{
+  [2:00] But this advantage does not just shrink - it reverses. Once the
+  long tail is included, Bottom-Up with Theta is best, and Top-Down and the
+  baseline are worst. So, the answers: SQ1, the reconcilers differ clearly
+  by level; SQ2, the base model decides whether reconciliation has any work
+  to do; SQ3, the ranking inverts with the segment. Main answer: there is
+  no single best combination - it depends on which part of the business
+  you forecast for.
 }

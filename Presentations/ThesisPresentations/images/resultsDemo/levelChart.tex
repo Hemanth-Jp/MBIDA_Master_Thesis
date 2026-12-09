@@ -1,0 +1,30 @@
+% Reconciled sMAPE (%) by hierarchy level, ETS, test period.
+% Data: thesis Table 9.2 / Table 10.2 (Item level shown as text, it would dwarf the bars).
+\begin{tikzpicture}
+	\begin{axis}[
+		ybar,
+		width=\linewidth, height=4.3cm,
+		bar width=5pt,
+		ymin=0, ymax=14,
+		ylabel={sMAPE (\%)},
+		ylabel style={font=\scriptsize},
+		symbolic x coords={Total,State,Store,Category,Department},
+		xtick=data,
+		tick label style={font=\scriptsize},
+		enlarge x limits=0.12,
+		legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west,
+			legend columns=2, draw=none, fill=white, fill opacity=0.8, text opacity=1},
+		ymajorgrids, grid style={gray!25},
+		axis lines*=left,
+		]
+		\addplot[fill=cBase, draw=none]
+			coordinates {(Total,5.53) (State,4.88) (Store,5.95) (Category,7.31) (Department,7.88)};
+		\addplot[fill=cBU, draw=none]
+			coordinates {(Total,3.94) (State,3.97) (Store,4.77) (Category,6.22) (Department,7.91)};
+		\addplot[fill=cMinT, draw=none]
+			coordinates {(Total,5.19) (State,5.11) (Store,5.58) (Category,7.19) (Department,8.00)};
+		\addplot[fill=cTD, draw=none]
+			coordinates {(Total,5.53) (State,5.88) (Store,7.60) (Category,10.63) (Department,12.38)};
+		\legend{Base (unreconciled), Bottom-Up, MinTrace, Top-Down}
+	\end{axis}
+\end{tikzpicture}

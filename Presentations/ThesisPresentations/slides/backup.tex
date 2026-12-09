@@ -1,0 +1,148 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2026-11-30 $
+% $Pfad: GitHub/MBIDA_Master_Thesis/Presentations/ThesisPresentations/slides/backup.tex $
+% $Version: 1 $
+%
+% $Project: MBIDA Master Thesis - Hierarchical Time Series Forecasting $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Backup slides for Q&A - not shown in the 15-minute talk and not counted
+% in the frame total (appendixnumberbeamer).
+
+\appendix
+
+%-------------------------------------------------------------------
+\STANDARD{Backup: sMAPE by Hierarchy Level}
+{
+  \footnotesize
+  \centering
+  \begin{tabular}{@{}l rrrr @{\hspace{0.5cm}} rrrr@{}}
+    \toprule
+    & \multicolumn{4}{c}{\textbf{ETS}} & \multicolumn{4}{c}{\textbf{Theta}} \\
+    \cmidrule(lr){2-5}\cmidrule(l){6-9}
+    Level & Base & BU & MinT & TD & Base & BU & MinT & TD \\
+    \midrule
+    Total      & 5.53 & \textbf{3.94} & 5.19 & 5.53 & 4.24 & \textbf{3.78} & 4.36 & 4.24 \\
+    State      & 4.88 & \textbf{3.97} & 5.11 & 5.88 & 4.32 & \textbf{3.76} & 4.36 & 4.77 \\
+    Store      & 5.95 & \textbf{4.77} & 5.58 & 7.60 & 5.35 & \textbf{4.86} & 5.25 & 6.97 \\
+    Category   & 7.31 & \textbf{6.22} & 7.19 & 10.63 & 6.73 & \textbf{6.18} & 6.52 & 9.75 \\
+    Department & \textbf{7.88} & 7.91 & 8.00 & 12.38 & 8.26 & \textbf{7.60} & 7.98 & 11.49 \\
+    Item       & \textbf{37.72} & \textbf{37.72} & 40.62 & 40.74 & \textbf{36.32} & \textbf{36.32} & 39.24 & 40.54 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.4cm}
+  HistoricAverage: 6.58 (Total) \dots\ 40.91 (Item) -- unchanged by
+  reconciliation ($<$0.001 pp), since it is already coherent.\\[0.3ex]
+  {\scriptsize sMAPE in \%, test period 2015. Thesis Tables 9.1, 9.2, 10.1--10.3.}
+}
+
+%-------------------------------------------------------------------
+\STANDARD{Backup: sMAPE by Volume Segment}
+{
+  \footnotesize
+  \centering
+  \begin{tabular}{@{}rr r rrr rrr@{}}
+    \toprule
+    & & & \multicolumn{3}{c}{\textbf{ETS}} & \multicolumn{3}{c}{\textbf{Theta}} \\
+    \cmidrule(lr){4-6}\cmidrule(l){7-9}
+    Top \% & $n$ & HA & BU & MinT & TD & BU & MinT & TD \\
+    \midrule
+    5   & 29     & \textbf{16.61} & 22.97 & 23.03 & 16.98 & 22.97 & 23.01 & 17.47 \\
+    10  & 94     & \textbf{22.51} & 29.88 & 30.05 & 22.91 & 30.41 & 30.98 & 23.42 \\
+    20  & 326    & \textbf{27.89} & 33.43 & 33.69 & 28.14 & 32.79 & 34.38 & 28.48 \\
+    50  & 2{,}151  & \textbf{28.88} & 31.93 & 32.51 & 28.99 & 31.04 & 32.85 & 29.16 \\
+    80  & 8{,}155  & \textbf{29.68} & 31.84 & 32.55 & 29.69 & 31.10 & 32.87 & 29.73 \\
+    100 & 30{,}240 & 40.91 & 37.72 & 40.62 & 40.74 & \textbf{36.32} & 39.24 & 40.54 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.4cm}
+  {\scriptsize Bottom level only, buckets ranked on training volume (never on test data).
+  HA = HistoricAverage (identical for all reconcilers). Thesis Tables 9.3--9.5, 10.4--10.6.}
+}
+
+%-------------------------------------------------------------------
+\STANDARD{Backup: Validation Checks}
+{
+  \footnotesize
+  \centering
+  \begin{tabular}{@{}p{0.42\textwidth}p{0.3\textwidth}r@{}}
+    \toprule
+    \textbf{Check} & \textbf{Result} & \textbf{Expected} \\
+    \midrule
+    Coherence (HistoricAverage vs.\ Bottom-Up) & max diff 0.146 & $\approx 0$ \\
+    Top-Down root invariance (ETS, Total)       & max diff 0.000 & $\approx 0$ \\
+    Fallback rate ETS / Theta                   & 699 of 30{,}354 (2.30\,\%) & monitored \\
+    Top-Down vs.\ base HA, non-root             & max diff 292{,}505.69 & $\gg 0$ \\
+    Negative forecasts after clipping           & 0 everywhere & 0 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.4cm}
+  \includegraphics[width=0.8\textwidth]{images/backup/pipelineFlowDiagram}
+}
+
+%-------------------------------------------------------------------
+\STANDARD{Backup: Reconciliation Theory}
+{
+  \small
+  All three reconcilers: \quad $\tilde{\mathbf{y}}_t = \mathbf{S}\,\mathbf{G}\,\hat{\mathbf{y}}_t$
+  \cite{Wickramasuriya:2019}
+
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item \textbf{Bottom-Up}: $\mathbf{G} = [\,\mathbf{0} \mid \mathbf{I}\,]$
+    \item \textbf{Top-Down}: $\mathbf{G}$ = one non-zero column with proportions $\mathbf{p}$ \cite{Gross:1990}
+    \item \textbf{MinT}: $\mathbf{G} = (\mathbf{S}^\top \mathbf{W}^{-1}\mathbf{S})^{-1}\mathbf{S}^\top \mathbf{W}^{-1}$
+    \item \texttt{wls\_struct}: $\mathbf{W} = \operatorname{diag}(\mathbf{S}\mathbf{1})$
+      -- weight = number of bottom series per node
+  \end{itemize}
+
+  \vspace{0.3cm}
+  \begin{block}{sMAPE}
+    $\displaystyle \mathrm{sMAPE} = \operatorname{mean}\!\left(\frac{|F-A|}{|F|+|A|}\right)\times 100$,
+    \quad $0/0 := 0$ \\[0.5ex]
+    {\footnotesize chosen for rank stability on M5 (0.75--0.83 vs.\ 0.24--0.56 for WRMSSE) \cite{Hewamalage:2021}}
+  \end{block}
+}
+
+%-------------------------------------------------------------------
+\STANDARD{Backup: Data Preparation}
+{
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \includegraphics[width=\linewidth]{images/backup/itemSparsityHistogram}\\
+      {\scriptsize Share of zero-sales days per item (daily level)}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \includegraphics[width=\linewidth]{images/backup/timeWindowsDiagram}\\
+      {\scriptsize Train / test / live windows}
+    \end{column}
+  \end{columns}
+}
+
+%-------------------------------------------------------------------
+\STANDARD{Backup: Fairness / Bias Note}
+{
+  \small
+  \begin{itemize}
+    \item The volume-band framework \textbf{deliberately} focuses on the few
+      high-volume series a business cares most about
+    \item Consequence: the long tail of low-volume series gets \textbf{less weight}
+      in how ``success'' is judged
+    \item Yet the long tail is exactly where the base models differ most --
+      and where the ranking \textbf{reverses} (Result 3)
+  \end{itemize}
+
+  \vspace{0.3cm}
+  \begin{block}{Reading the results}
+    \footnotesize
+    A combination that wins under this framework is suited to
+    business-critical, high-volume forecasting -- not necessarily to every
+    series in the catalogue. {\scriptsize (Thesis Sec.\ 5.9, 9.6)}
+  \end{block}
+}
